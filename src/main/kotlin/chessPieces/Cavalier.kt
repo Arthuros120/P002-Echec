@@ -12,7 +12,7 @@ class Cavalier(posX : Int, posY : Int, equipe : Equipe, symbole : String, name :
         this.posY = posY
     }
 
-    override fun peuSeDeplacer(posX : Int, posY : Int): Boolean {
+    override fun peutSeDeplacer(posX : Int, posY : Int): Boolean {
         if ((this.posX - posX in intArrayOf(-1,1)) && (this.posY - posY in intArrayOf(-3,3))) {
             return super.peutSeDeplacer(posX,posY)
         }

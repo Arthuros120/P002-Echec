@@ -4,7 +4,7 @@ import chessMain.Equipe
 
 class Tour(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : String) : Piece(posX, posY, equipe, symbole, name)  {
 
-    override fun peuSeDeplacer(posX: Int, posY: Int): Boolean {
+    override fun peutSeDeplacer(posX: Int, posY: Int): Boolean {
 
         if ((posX != positionX && posY == positionY) || (posX == positionX && posY != positionY))  {
 

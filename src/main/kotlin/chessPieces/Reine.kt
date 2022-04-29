@@ -8,15 +8,7 @@ class Reine(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : St
         TODO("Not yet implemented")
     }
 
-    override fun peuSeDeplacer(posX: Int, posY: Int): Boolean {
-        TODO("Not yet implemented")
-    }
-
-    override fun attaquer(poxX: Int, posY: Int) {
-        TODO("Not yet implemented")
-    }
-
-    override fun peutAttaquer(poxX: Int, posY: Int): Boolean {
+    override fun peutSeDeplacer(posX: Int, posY: Int): Boolean {
         TODO("Not yet implemented")
     }
 }

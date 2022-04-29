@@ -2,7 +2,6 @@ package chessPieces
 
 import chessMain.Equipe
 import kotlin.math.absoluteValue
-import kotlin.math.sign
 
 class Fou(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : String) : Piece(posX, posY, equipe, symbole, name) {
 
@@ -14,7 +13,7 @@ class Fou(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : Stri
         this.posY = posY
     }
 
-    override fun peuSeDeplacer(posX: Int, posY: Int): Boolean {
+    override fun peutSeDeplacer(posX: Int, posY: Int): Boolean {
         if (((this.posX - posX).absoluteValue == (this.posY - posY).absoluteValue) && (!pieceTrajectoire(posX,posY))) {
             return super.peutSeDeplacer(posX,posY)
         }

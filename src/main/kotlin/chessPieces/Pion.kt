@@ -8,7 +8,7 @@ class Pion(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : Str
 
     }
 
-    override fun peuSeDeplacer(posX: Int, posY: Int): Boolean {
+    override fun peutSeDeplacer(posX: Int, posY: Int): Boolean {
         TODO("Not yet implemented")
     }
 
