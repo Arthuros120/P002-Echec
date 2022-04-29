@@ -3,7 +3,7 @@ package chessPieces
 import chessMain.Equipe
 import chessMain.Terrain
 
-abstract class Piece(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : String) {
+abstract class Piece(posX: Int, posY: Int, equipe: Equipe, symbole: String, name: String) : Action {
 
     protected var positionX : Int
     protected var positionY : Int
@@ -40,6 +40,10 @@ abstract class Piece(posX : Int, posY : Int, equipe : Equipe, symbole : String, 
     public fun getPosition() : String = "$positionX,$positionY"
 
     public override fun toString() : String = "$symbole : $name"
+    @JvmName("getSymbole1")
+    public fun getSymbole(): String {
+        return symbole
+    }
 
 
 }
