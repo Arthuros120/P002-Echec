@@ -5,16 +5,16 @@ import chessMain.Terrain
 
 abstract class Piece(posX: Int, posY: Int, equipe: Equipe, symbole: String, name: String) : Action {
 
-    protected var positionX : Int
-    protected var positionY : Int
+    protected var positionX: Int
+    protected var positionY: Int
 
-    protected var enJeux : Boolean
+    protected var enJeux: Boolean
 
-    protected val symbole : String
-    protected val name : String
+    protected val symbole: String
+    protected val name: String
 
-    protected val equipe : Equipe
-    protected val terrain : Terrain
+    protected val equipe: Equipe
+    protected val terrain: Terrain
 
     init {
 
@@ -28,7 +28,7 @@ abstract class Piece(posX: Int, posY: Int, equipe: Equipe, symbole: String, name
         terrain = equipe.getTerrain()
 
         setPosition(positionX, positionY)
-        
+
         enJeux = true
 
     }
@@ -37,13 +37,24 @@ abstract class Piece(posX: Int, posY: Int, equipe: Equipe, symbole: String, name
         terrain.setPosition(this, posX, posY)
     }
 
-    public fun getPosition() : String = "$positionX,$positionY"
+    public fun getPosition(): String = "$positionX,$positionY"
 
-    public override fun toString() : String = "$symbole : $name"
+    public override fun toString(): String = "$symbole : $name"
+
     @JvmName("getSymbole1")
     public fun getSymbole(): String {
         return symbole
     }
 
+    fun peutSeDeplacer(posX: Int, posY: Int): Boolean {
 
+        if ((posX < 0) || (posX > 7) || (posY < 0) || (posY > 7)) {
+
+            return false
+
+        }
+
+        return true
+
+    }
 }
