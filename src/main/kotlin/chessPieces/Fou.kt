@@ -22,12 +22,19 @@ class Fou(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : Stri
 
     override fun pieceTrajectoire(posX: Int, posY: Int): Boolean {
         if (this.posX > posX) {
-            var cpt = posY
+            var cpt = this.posY
             for (i in posX+1 downTo 0) {
-                if (this.posY < posY) {
-
+                if (cpt < posY) {
+                    cpt += 1
+                }
+                else {
+                    cpt -=1
+                }
+                if (terrain.getPosition(i,cpt) is Piece) {
+                    return true
                 }
             }
+            return false
         }
     }
 
