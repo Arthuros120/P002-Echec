@@ -46,9 +46,13 @@ abstract class Piece(posX: Int, posY: Int, equipe: Equipe, symbole: String, name
         return symbole
     }
 
+    override fun seDeplacer(posX: Int, posY: Int) {
+        TODO("Not yet implemented")
+    }
+
     fun peutSeDeplacer(posX: Int, posY: Int): Boolean {
 
-        if ((posX < 0) || (posX > 7) || (posY < 0) || (posY > 7)) {
+        if ((posX < 0) || (posX > 7) || (posY < 0) || (posY > 7) || friend(posX, posY)) {
 
             return false
 
