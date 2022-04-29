@@ -18,11 +18,12 @@ class Fou(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : Stri
         if (((this.posX - posX).absoluteValue == (this.posY - posY).absoluteValue) && (!pieceTrajectoire(posX,posY))) {
             return super.peutSeDeplacer(posX,posY)
         }
+        return false
     }
 
     override fun pieceTrajectoire(posX: Int, posY: Int): Boolean {
+        var cpt = this.posY
         if (this.posX > posX) {
-            var cpt = this.posY
             for (i in posX+1 downTo 0) {
                 if (cpt < posY) {
                     cpt += 1
@@ -34,8 +35,21 @@ class Fou(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : Stri
                     return true
                 }
             }
-            return false
         }
+        else {
+            for (i in posX+1 until 8) {
+                if (cpt < posY) {
+                    cpt += 1
+                }
+                else {
+                    cpt -=1
+                }
+                if (terrain.getPosition(i,cpt) is Piece) {
+                    return true
+                }
+            }
+        }
+        return false
     }
 
 }
