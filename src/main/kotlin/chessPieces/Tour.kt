@@ -10,9 +10,17 @@ class Tour(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : Str
 
     override fun peuSeDeplacer(posX: Int, posY: Int): Boolean {
 
-        if (posX != positionX){
+        if ((posX != positionX && posY == positionY) || (posX == positionX && posY != positionY)) {
+
+            if (!pieceTrajectoire(posX, posY)) {
+                return super.peutSeDeplacer(posX, posY)
+            }
 
         }
+            return false
+    }
 
+    override fun pieceTrajectoire(posX: Int, posY: Int): Boolean {
+        TODO("Not yet implemented")
     }
 }

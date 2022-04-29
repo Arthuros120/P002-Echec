@@ -57,4 +57,18 @@ abstract class Piece(posX: Int, posY: Int, equipe: Equipe, symbole: String, name
         return true
 
     }
+
+    fun friend(posX : Int, posY: Int) : Boolean{
+
+        val entite = equipe.getTerrain().getPosition(posX, posY)
+
+        if (entite != null) {
+            if(entite.equipe == this.equipe){
+                return true
+            }
+        }
+
+        return false
+
+    }
 }
