@@ -30,13 +30,56 @@ class Tour(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : Str
 
                     if (terrain.getPosition(caseX, caseY) !is Vide){
 
-                        return false
-                        
+                        return true
+
+                    }
+
+                }
+
+            } else {
+
+                for (caseY in posY downTo  positionY){
+
+                    if (terrain.getPosition(caseX, caseY) !is Vide){
+
+                        return true
+
                     }
 
                 }
 
             }
+
+        }else{
+
+            val caseY : Int = posY
+
+            if (posX < positionX){
+
+                for (caseX in posX until positionX){
+
+                    if (terrain.getPosition(caseX, caseY) !is Vide){
+
+                        return true
+
+                    }
+
+                }
+
+            } else {
+
+                for (caseX in posX downTo  positionX){
+
+                    if (terrain.getPosition(caseX, caseY) !is Vide){
+
+                        return true
+
+                    }
+
+                }
+
+            }
+
         }
 
         return false
