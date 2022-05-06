@@ -1,5 +1,6 @@
 package chessMain
 
+import chessPieces.Piece
 import error.*
 
 class Partie(joueur : Joueur) {
@@ -14,6 +15,8 @@ class Partie(joueur : Joueur) {
 
     private val terrain : Terrain
 
+    val letterToNum : Map<String, Int>
+
     init {
 
         joueurs[0] = joueur
@@ -24,6 +27,8 @@ class Partie(joueur : Joueur) {
 
         eqBlanc = Equipe(true, terrain)
         eqNoir = Equipe(false, terrain)
+
+        letterToNum = mapOf("A" to 0, "B" to 1, "C" to 2, "D" to 3, "E" to 4, "F" to 5, "G" to 6, "H" to 7)
 
     }
 
@@ -120,6 +125,35 @@ class Partie(joueur : Joueur) {
         val alea = (0..1).random()
 
         return alea
+    }
+
+    fun stringToPiece(pos : String) : Array<Int> {
+        var posX : Int
+        var posY : Int
+
+        if (pos[0].uppercase() in letterToNum.keys) {
+            posX = letterToNum[pos[0].uppercase()]!!
+            posY = pos[2].digitToInt()-1
+        }
+        else {
+            posX = letterToNum[pos[2].uppercase()]!!
+            posY = pos[0].digitToInt()-1
+        }
+
+        return arrayOf(posX,posY)
+    }
+
+    fun previsualisation(piece: Piece,posX : Int, posY : Int) {
+        var nouvterrain = terrain
+
+        val red = "\u001b[31m"
+        val reset = "\u001b[0m"
+
+        piece.setSymbole(red+piece.getSymbole()+reset)
+
+        piece.seDeplacer(posX, posY)
+
+        nouvterrain.visualisation()
     }
 
 }
