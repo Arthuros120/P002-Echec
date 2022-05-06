@@ -57,6 +57,18 @@ class Terrain() {
                 }
             }
 
+        if(graveyard.isNotEmpty()){
+
+            str += "\n"
+
+            graveyard.forEach {
+
+                str += it.getSymbole()
+
+            }
+
+        }
+
         return str
 
     }
