@@ -6,7 +6,7 @@ import chessPieces.Vide
 class Terrain() {
 
     private val field : Array<Array<Piece?>> = Array<Array<Piece?>>(8){arrayOfNulls<Piece>(8)}
-    private val graveyard : Array<Piece?> = arrayOfNulls<Piece>(29)
+    private val graveyard : MutableList<Piece> = mutableListOf<Piece>()
 
     private val eqVide : Equipe = Equipe(true, this)
     private val pieceVide : Piece = Vide(eqVide)
@@ -26,6 +26,10 @@ class Terrain() {
         if (posX != -2){
             field[posX - 1][posY - 1] = piece
         }
+    }
+
+    fun addGraveyard(piece: Piece) {
+        graveyard += piece
     }
 
     public fun getPosition(posX : Int, posY : Int) = field[posX - 1][posY - 1]
