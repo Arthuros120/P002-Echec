@@ -3,7 +3,6 @@ package chessMain
 import chessPieces.Piece
 import chessPieces.Vide
 import error.*
-import kotlin.properties.Delegates
 
 class Partie(joueur : Joueur) {
 
@@ -42,6 +41,22 @@ class Partie(joueur : Joueur) {
         eqNoir.init()
 
         println(terrain.visualisation())
+
+        game()
+
+    }
+
+    private fun game(){
+
+        while (true) {
+
+            println("(Blanc): A vous de jouez !")
+
+            var pieceSelectionString = eqBlanc.getJoueur()!!.questionStringCoord("Quelle pièces souhaitez vous jouer ?:")
+
+            
+
+        }
 
     }
 
