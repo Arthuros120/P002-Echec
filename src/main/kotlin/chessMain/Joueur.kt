@@ -14,7 +14,7 @@ class Joueur () {
 
         if (reponseBool != null && reponseBool){
 
-            nom = questionString("Quelle est votre nom ?:")
+            nom = questionStringExit("Quelle est votre nom ?:")
 
         }else{
 
@@ -66,7 +66,7 @@ class Joueur () {
 
     }
 
-    fun questionString(question : String) : String {
+    fun questionStringExit(question : String) : String {
 
         println(question)
 
@@ -77,7 +77,7 @@ class Joueur () {
             println("--Doc--\nPour quitter la partie, saisir la commande quit. Ex:\n" +
                     "quit\n")
 
-            return questionString(question)
+            return questionStringExit(question)
 
         }else if (chaineLue.lowercase() == "!quit"){
 
@@ -87,7 +87,50 @@ class Joueur () {
 
             println("Réponse incorrect: $chaineLue")
 
-            return questionString(question)
+            return questionStringExit(question)
+
+        }
+
+        return chaineLue
+
+    }
+
+    fun questionStringCoord(question: String): Any {
+
+        println(question)
+
+        val chaineLue = readln()
+
+        if (chaineLue.lowercase() == "!help"){
+
+            println("--Doc--\n" +
+                    "Pour séléctionner le pion, il suffit de donner ces coordonnées \n" +
+                    "séparer d une virgule en commencant par la lettre. Ex:\n" +
+                    "e,5\n" +
+                    "\n" +
+                    "Pour visualiser le terrrain, saisir la commande visualiser. Ex:\n" +
+                    "visualiser\n" +
+                    "\n" +
+                    "Pour quitter la partie, saisir la commande quit. Ex:\n" +
+                    "!quit")
+
+            return questionStringCoord(question)
+
+        }else if (chaineLue.lowercase() == "!quit"){
+
+            quitString(question)
+
+        }else if (chaineLue.replace("\\s+".toRegex(), "") == ""){
+
+            println("Réponse incorrect: $chaineLue")
+
+            return questionStringExit(question)
+
+        }else if(chaineLue.replace("\\s+".toRegex(), "").length != 3){
+
+            println("Réponse incorrect le message fait plus de 3 caractère: $chaineLue")
+
+            return questionStringExit(question)
 
         }
 
@@ -117,7 +160,7 @@ class Joueur () {
 
         }else{
 
-            return questionString(question)
+            return questionStringExit(question)
 
         }
 
