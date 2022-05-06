@@ -1,6 +1,7 @@
 package chessMain
 
 import chessPieces.Piece
+import chessPieces.Vide
 import error.*
 import kotlin.properties.Delegates
 
@@ -134,7 +135,10 @@ class Partie(joueur : Joueur) {
         val red = "\u001b[31m"
         val reset = "\u001b[0m"
 
-        piece.setSymbole(red+piece.getSymbole()+reset)
+        if (terrain.getPosition(posX, posY) is Piece && terrain.getPosition(posX, posY) !is Vide) {
+            piece.setSymbole(red+piece.getSymbole()+reset)
+            terrain.getPosition(posX, posY)!!.setSymbole(red+terrain.getPosition(posX, posY)!!.getSymbole()+reset)
+        }
 
         piece.seDeplacer(posX, posY)
 
