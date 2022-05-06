@@ -12,6 +12,8 @@ class Equipe(color : Boolean, terrain : Terrain) {
 
     private val color: Boolean
 
+    private val echec : Boolean = false
+
     init {
 
         this.terrain = terrain
@@ -86,5 +88,7 @@ class Equipe(color : Boolean, terrain : Terrain) {
     public fun getTerrain() : Terrain = terrain
 
     public fun getJoueur() : Joueur? = joueur
+
+    fun getEchec() : Boolean = echec
 
 }

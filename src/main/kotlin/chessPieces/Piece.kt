@@ -47,7 +47,14 @@ abstract class Piece(posX: Int, posY: Int, equipe: Equipe, symbole: String, name
     }
 
     override fun seDeplacer(posX: Int, posY: Int) {
-        TODO("Not yet implemented")
+        if (peutSeDeplacer(posX, posY)) {
+            var piece = terrain.getPosition(posX, posY)
+            if (piece is Piece) {
+                terrain.addGraveyard(piece)
+                piece.enJeux = false
+            }
+            setPosition(posX, posY)
+        }
     }
 
     override fun peutSeDeplacer(posX: Int, posY: Int): Boolean {
