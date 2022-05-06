@@ -10,7 +10,7 @@ abstract class Piece(posX: Int, posY: Int, equipe: Equipe, symbole: String, name
 
     protected var enJeux: Boolean
 
-    protected val symbole: String
+    protected var symbole: String
     protected val name: String
 
     protected val equipe: Equipe
@@ -44,6 +44,11 @@ abstract class Piece(posX: Int, posY: Int, equipe: Equipe, symbole: String, name
     @JvmName("getSymbole1")
     public fun getSymbole(): String {
         return symbole
+    }
+
+    @JvmName("setSymbole1")
+    public fun setSymbole(symbole : String) {
+        this.symbole = symbole
     }
 
     override fun seDeplacer(posX: Int, posY: Int) {
