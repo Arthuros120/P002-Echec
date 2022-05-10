@@ -4,9 +4,10 @@ import org.zeromq.ZMQ
 
 fun main() {
     val context = ZMQ.context(1)
+    val context2 = ZMQ.context(1)
 
     val socket = context.socket(ZMQ.REP)
-    val socket2 = context.socket(ZMQ.REP)
+    val socket2 = context2.socket(ZMQ.REP)
     println("Starting the server...")
 
     socket.bind("tcp://*:5898")
@@ -18,15 +19,7 @@ fun main() {
 
         // Communique avec le 1er
 
-        var rawReply = "YO user 1".toByteArray()
 
-        rawReply[rawReply.size - 1] = 0
-
-        socket.send(rawReply, 0)
-
-
-
-        /*
         val rawRequest = socket.recv(0)
         val rawRequest2 = socket2.recv(0)
 
@@ -44,6 +37,6 @@ fun main() {
 
         socket.send(rawReply, 0)
         socket2.send(rawReply, 0)
-        */
+
     }
 }
