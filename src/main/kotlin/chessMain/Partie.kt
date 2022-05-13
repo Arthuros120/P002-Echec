@@ -15,7 +15,7 @@ class Partie(joueur : Joueur) {
 
     private val terrain : Terrain
 
-    val letterToNum : Map<String, Int>
+    private val letterToNum : Map<String, Int>
 
     init {
 
@@ -51,9 +51,11 @@ class Partie(joueur : Joueur) {
 
             println("(Blanc): A vous de jouez !")
 
-            var pieceSelectionString = eqBlanc.getJoueur()!!.questionStringCoord("Quelle pièces souhaitez vous jouer ?:")
+            var pieceSelectionString = eqBlanc.getJoueur()!!.questionStringCoord("Quelle pièces souhaitez vous jouer ?:", terrain)
 
-            
+            var pieceSelectionInt = stringToPiece(pieceSelectionString.toString())
+
+
 
         }
 

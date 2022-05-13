@@ -46,10 +46,18 @@ abstract class Piece(posX: Int, posY: Int, equipe: Equipe, symbole: String, name
         return symbole
     }
 
+    @JvmName("getEquipe1")
+    public fun getEquipe(): Equipe {
+        return equipe
+    }
+
     @JvmName("setSymbole1")
-    public fun setSymbole(symbole : String) {
+    fun setSymbole(symbole : String) {
         this.symbole = symbole
     }
+
+    @JvmName("getName1")
+    public fun getName() : String = name
 
     override fun seDeplacer(posX: Int, posY: Int) {
         if (peutSeDeplacer(posX, posY)) {
