@@ -106,7 +106,11 @@ class Partie(joueur : Joueur) {
 
            joueur.send("Bienvenue ${joueur}!")
 
-           joueurs.forEach { it!!.send("${joueurs[0]} et ${joueurs[1]} que le duel commence !")} // fonctionne pas
+           println("aled")
+           joueurs.forEach { it!!.receive() }
+           println("oskour")
+
+           joueurs.forEach { it!!.send("${joueurs[0]} et ${joueurs[1]} que le duel commence !")}
 
        }else if(joueurs[0] == joueur){
 
