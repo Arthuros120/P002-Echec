@@ -1,19 +1,17 @@
+import chessMain.Equipe
 import chessMain.Joueur
 import chessMain.Partie
+import chessMain.Terrain
 
 fun main(args: Array<String>) {
 
-    println("Lancement du jeu...\n" +
-            "\"Affichage des règles\"\n" +
-            "\n" +
-            "Pour chaque commande qu\'il vous ait demandé une commande, \n" +
-            "il existe une doc, pour y accéder, vous avez juste à écrire !help\n")
+    println("Démarrage serveur")
 
-    val joueur1 = Joueur()
+    val joueur1 = Joueur("5897")
 
     val partie = Partie(joueur1)
 
-    val joueur2 = Joueur()
+    val joueur2 = Joueur("5898")
 
     partie.addJoueur(joueur2)
 

@@ -10,33 +10,43 @@ fun main() {
     val socket2 = context2.socket(ZMQ.REP)
     println("Starting the server...")
 
+    println("oé")
+
     socket.bind("tcp://*:5898")
     socket2.bind("tcp://*:5897")
-
-    println("oé")
 
     while (true) {
 
         // Communique avec le 1er
 
-
         val rawRequest = socket.recv(0)
+        print(String(rawRequest, 0, rawRequest.size))
+        if (String(rawRequest, 0, rawRequest.size) == "joueur1") {
+            var send = "Salut joueur 1 (y/n) : ".toByteArray()
+
+            send[send.size - 1] = 0
+
+            socket.send(send, 0)
+
+            val rawRequest = socket.recv(0)
+            if (String(rawRequest, 0, rawRequest.size) == "y") {
+                socket.send("Ok joueur 1 ".toByteArray(), 0)
+            } else {
+                socket.receiveTimeOut
+            }
+        }
+
         val rawRequest2 = socket2.recv(0)
 
-        val cleanRequest = String(rawRequest, 0, rawRequest.size - 1)
-        println("Request received : $cleanRequest")
-
-        val cleanRequest2 = String(rawRequest2, 0, rawRequest2.size - 1)
-        println("Request received : $cleanRequest2")
-
-        var plainReply = "World "
-
-        var rawReply = plainReply.toByteArray()
-
-        rawReply[rawReply.size - 1] = 0
-
-        socket.send(rawReply, 0)
-        socket2.send(rawReply, 0)
+        if (String(rawRequest2, 0, rawRequest.size) == "joueur2") {
+            socket2.send("Salut joueur 2 (y/n) : ".toByteArray(), 0)
+            val rawRequest2 = socket2.recv(0)
+            if (String(rawRequest2, 0, rawRequest2.size) == "y") {
+                socket.send("Ok joueur 2 ".toByteArray(), 0)
+            } else {
+                socket.receiveTimeOut
+            }
+        }
 
     }
 }
