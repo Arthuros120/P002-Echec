@@ -9,15 +9,21 @@ fun main() {
     println("connecting to hello world server...")
     socket.connect("tcp://localhost:5897")
 
-    for (i in 1..10) {
+    while (true) {
         var plainRequest = "Hello "
 
         var byteRequest = plainRequest.toByteArray()
 
         byteRequest[byteRequest.size - 1] = 0
 
-        println("sending request $i $plainRequest")
-        socket.send(byteRequest, 0)
+        val stringInput = readLine()
+        if (stringInput == "y") {
+            println("sending request $plainRequest")
+            socket.send(byteRequest, 0)
+        }
+        else {
+            break
+        }
 
         val byteReply = socket.recv(0)
 
