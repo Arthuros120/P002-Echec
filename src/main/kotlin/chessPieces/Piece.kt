@@ -60,6 +60,7 @@ abstract class Piece(posX: Int, posY: Int, equipe: Equipe, symbole: String, name
     public fun getName() : String = name
 
     override fun seDeplacer(posX: Int, posY: Int) {
+        println(peutSeDeplacer(posX, posY))
         if (peutSeDeplacer(posX, posY)) {
             var piece = terrain.getPosition(posX, posY)
             if (piece is Piece && piece !is Vide) {
@@ -73,6 +74,8 @@ abstract class Piece(posX: Int, posY: Int, equipe: Equipe, symbole: String, name
     override fun peutSeDeplacer(posX: Int, posY: Int): Boolean {
 
         if ((posX < 0) || (posX > 7) || (posY < 0) || (posY > 7) || friend(posX, posY)) {
+
+            println("error: Not in case or Friend")
 
             return false
 
@@ -91,6 +94,8 @@ abstract class Piece(posX: Int, posY: Int, equipe: Equipe, symbole: String, name
                 return true
             }
         }
+
+        println("error Friend")
 
         return false
 

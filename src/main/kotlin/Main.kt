@@ -1,7 +1,7 @@
 import chessMain.Joueur
 import chessMain.Partie
 
-fun main(args: Array<String>) {
+fun main() {
 
     println("Lancement du jeu...\n" +
             "\"Affichage des règles\"\n" +

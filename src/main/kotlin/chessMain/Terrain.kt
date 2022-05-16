@@ -32,7 +32,7 @@ class Terrain() {
         graveyard += piece
     }
 
-    public fun getPosition(posX : Int, posY : Int) = field[posX - 1][posY - 1]
+    public fun getPosition(posX : Int, posY : Int) = field[posY - 1][ posX - 1]
 
     public fun visualisation(): String {
 
@@ -42,14 +42,14 @@ class Terrain() {
 
         for(i in 1..8){
             str +=  "$i ║" +
-                    " ${getPosition(i, 1)?.getSymbole()} │" +
-                    " ${getPosition(i, 2)?.getSymbole()} │" +
-                    " ${getPosition(i, 3)?.getSymbole()} │" +
-                    " ${getPosition(i, 4)?.getSymbole()} │" +
-                    " ${getPosition(i, 5)?.getSymbole()} │" +
-                    " ${getPosition(i, 6)?.getSymbole()} │" +
-                    " ${getPosition(i, 7)?.getSymbole()} │" +
-                    " ${getPosition(i, 8)?.getSymbole()} ║" +
+                    " ${getPosition(1, i)?.getSymbole()} │" +
+                    " ${getPosition(2, i)?.getSymbole()} │" +
+                    " ${getPosition(3, i)?.getSymbole()} │" +
+                    " ${getPosition(4, i)?.getSymbole()} │" +
+                    " ${getPosition(5, i)?.getSymbole()} │" +
+                    " ${getPosition(6, i)?.getSymbole()} │" +
+                    " ${getPosition(7, i)?.getSymbole()} │" +
+                    " ${getPosition(8, i)?.getSymbole()} ║" +
                     "\n"
                 if (i == 8) {
 
