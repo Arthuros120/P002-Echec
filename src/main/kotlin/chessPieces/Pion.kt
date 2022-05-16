@@ -11,11 +11,7 @@ class Pion(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : Str
 
         if (equipe.getColor()) {
 
-            println("im here")
-
             if ((posX != positionX) && (posY < positionY) && (abs(positionY - posY) <= 2)) {
-
-                println("why not")
 
                 if (!pieceTrajectoire(posX, posY)) {
                     return super.peutSeDeplacer(posX, posY)
@@ -27,7 +23,8 @@ class Pion(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : Str
 
                 if (terrain.getPosition(posX, posY) !is Vide) {
 
-                    return super.peutSeDeplacer(posX, posY)c)
+                    return super.peutSeDeplacer(posX, posY)
+
                 }
 
             }

@@ -1,6 +1,5 @@
 package chessMain
 
-import chessPieces.Piece
 import chessPieces.Vide
 import kotlin.system.exitProcess
 
@@ -30,7 +29,7 @@ class Joueur () {
 
         historique = mutableListOf<String>("(Init)|")
 
-        letterToNum = mapOf("A" to 1, "B" to 2, "C" to 3, "D" to 4, "E" to 5, "F" to 6, "G" to 7, "H" to 8)
+        letterToNum = mapOf("A" to 0, "B" to 1, "C" to 2, "D" to 3, "E" to 4, "F" to 5, "G" to 6, "H" to 7)
 
     }
 
@@ -101,7 +100,7 @@ class Joueur () {
 
     }
 
-    fun questionStringCoord(question: String, terrain: Terrain, deplacement: Boolean): Any {
+    fun questionStringCoord(question: String, terrain: Terrain): Any {
 
         println(question)
 
@@ -120,7 +119,7 @@ class Joueur () {
                     "Pour quitter la partie, saisir la commande quit. Ex:\n" +
                     "!quit")
 
-            return questionStringCoord(question, terrain, deplacement)
+            return questionStringCoord(question, terrain)
 
         }else if (chaineLue.lowercase() == "!quit"){
 
@@ -130,13 +129,13 @@ class Joueur () {
 
             println("Réponse incorrect: $chaineLue")
 
-            return questionStringCoord(question, terrain, deplacement)
+            return questionStringCoord(question, terrain)
 
         }else if(chaineLue.replace("\\s+".toRegex(), "").length != 3){
 
             println("Réponse incorrect le message fait plus de 3 caractère: $chaineLue")
 
-            return questionStringCoord(question, terrain, deplacement)
+            return questionStringCoord(question, terrain)
 
         }
 
@@ -146,23 +145,23 @@ class Joueur () {
         val y = stringToPiece(chaineLue)[1]
         val piece = terrain.getPosition(x, y)
 
-        if (piece is Vide && !deplacement){
+        if (piece is Vide){
 
-            println("Ceci est une case vide: $chaineLue, ($x, $y)")
+            println("Ceci est une case vide: $chaineLue")
 
-            return questionStringCoord(question, terrain, deplacement)
+            return questionStringCoord(question, terrain)
 
         }
 
-        if (piece!!.getEquipe().getJoueur() != this && !deplacement){
+        if (piece!!.getEquipe().getJoueur() != this){
 
             println("Ceci n'est pas votre pièces: $chaineLue")
 
-            return questionStringCoord(question, terrain, deplacement)
+            return questionStringCoord(question, terrain)
 
         }
 
-        if (questionBool("Vous avez sélectionner le ${terrain.getPosition(x, y)!!.getName()} en ${chaineLue[0]}${chaineLue[2]} ?") != true) {
+        if (questionBool("Vous avez séléctionner le ${terrain.getPosition(x, y)!!.getName()} en ${chaineLue[0]}${chaineLue[2]} ?") != true){
 
             return questionStringExit(question)
 
@@ -206,10 +205,11 @@ class Joueur () {
 
         if (pos[0].uppercase() in letterToNum.keys) {
             posX = letterToNum[pos[0].uppercase()]!!
-            posY = pos[2].digitToInt()        }
+            posY = pos[2].digitToInt()-1
+        }
         else {
             posX = letterToNum[pos[2].uppercase()]!!
-            posY = pos[0].digitToInt()
+            posY = pos[0].digitToInt()-1
         }
 
         return arrayOf(posX,posY)

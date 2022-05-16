@@ -1,5 +1,7 @@
 package chessMain
 
+import chessPieces.Piece
+import chessPieces.Vide
 import error.*
 
 class Partie(joueur : Joueur) {
@@ -27,7 +29,7 @@ class Partie(joueur : Joueur) {
         eqBlanc = Equipe(true, terrain)
         eqNoir = Equipe(false, terrain)
 
-        letterToNum = mapOf("A" to 1, "B" to 2, "C" to 3, "D" to 4, "E" to 5, "F" to 6, "G" to 7, "H" to 8)
+        letterToNum = mapOf("A" to 0, "B" to 1, "C" to 2, "D" to 3, "E" to 4, "F" to 5, "G" to 6, "H" to 7)
 
     }
 
@@ -50,21 +52,11 @@ class Partie(joueur : Joueur) {
 
             println("(Blanc): A vous de jouez !")
 
-            var pieceSelectionString = eqBlanc.getJoueur()!!.questionStringCoord("Quelle pièces souhaitez vous jouer ?:", terrain, false)
+            var pieceSelectionString = eqBlanc.getJoueur()!!.questionStringCoord("Quelle pièces souhaitez vous jouer ?:", terrain)
 
             var pieceSelectionInt = stringToPiece(pieceSelectionString.toString())
 
-            println(pieceSelectionString.toString())
 
-            var piece = terrain.getPosition(pieceSelectionInt[0] , pieceSelectionInt[1])
-
-            var pieceMouvementString = eqBlanc.getJoueur()!!.questionStringCoord("($piece)A quelle endroit voulez vous déplacer la pièce ?:", terrain, true)
-
-            var pieceMouvementInt = stringToPiece(pieceMouvementString.toString())
-
-            piece!!.seDeplacer(pieceMouvementInt[0], pieceMouvementInt[1])
-
-            println(terrain.visualisation())
 
         }
 
@@ -144,14 +136,30 @@ class Partie(joueur : Joueur) {
 
         if (pos[0].uppercase() in letterToNum.keys) {
             posX = letterToNum[pos[0].uppercase()]!!
-            posY = pos[2].digitToInt()
+            posY = pos[2].digitToInt()-1
         }
         else {
             posX = letterToNum[pos[2].uppercase()]!!
-            posY = pos[0].digitToInt()
+            posY = pos[0].digitToInt()-1
         }
 
         return arrayOf(posX,posY)
+    }
+
+    fun previsualisation(piece: Piece,posX : Int, posY : Int) {
+        var nouvterrain = terrain
+
+        val red = "\u001b[31m"
+        val reset = "\u001b[0m"
+
+        if (terrain.getPosition(posX, posY) is Piece && terrain.getPosition(posX, posY) !is Vide) {
+            piece.setSymbole(red+piece.getSymbole()+reset)
+            terrain.getPosition(posX, posY)!!.setSymbole(red+terrain.getPosition(posX, posY)!!.getSymbole()+reset)
+        }
+
+        piece.seDeplacer(posX, posY)
+
+        nouvterrain.visualisation()
     }
 
 }
