@@ -169,11 +169,8 @@ class Joueur (port: String) {
 
         if (piece is Vide && !deplacement){
 
-<<<<<<< HEAD
             println("Ceci est une case vide: $chaineLue, ($x, $y)")
-=======
             send("Ceci est une case vide: $chaineLue")
->>>>>>> 526213c28b5a0646de6e3ab7f25e995bc1f9513f
 
             return questionStringCoord(question, terrain, deplacement)
 
