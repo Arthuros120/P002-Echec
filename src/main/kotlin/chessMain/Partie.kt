@@ -3,6 +3,7 @@ package chessMain
 import chessPieces.Piece
 import chessPieces.Vide
 import error.*
+import org.zeromq.ZMQ.sleep
 
 class Partie(joueur : Joueur) {
 
@@ -22,7 +23,7 @@ class Partie(joueur : Joueur) {
 
         joueurs[0] = joueur
 
-        println("Bienvenue ${joueur}!")
+        joueur.send("Bienvenue ${joueur}!")
 
         terrain = Terrain()
 
@@ -40,7 +41,7 @@ class Partie(joueur : Joueur) {
         eqBlanc.init()
         eqNoir.init()
 
-        println(terrain.visualisation())
+        joueurs.forEach{it!!.send(terrain.visualisation())}
 
         game()
 
@@ -88,7 +89,7 @@ class Partie(joueur : Joueur) {
 
             }
 
-            println("${eqBlanc.getJoueur()} joue les blanc\net ${eqNoir.getJoueur()} joue les noir")
+            joueurs.forEach { it!!.send("${eqBlanc.getJoueur()} joue les blanc\net ${eqNoir.getJoueur()} joue les noir")}
 
         }else{
 
@@ -103,9 +104,11 @@ class Partie(joueur : Joueur) {
 
            joueurs[1] = joueur
 
-           println("Bienvenue ${joueur}!")
+           joueur.send("Bienvenue ${joueur}!")
 
-           println("${joueurs[0]} et ${joueurs[1]} que le duel commence !")
+           joueurs.forEach { it!!.receive() }
+
+           joueurs.forEach { it!!.send("${joueurs[0]} et ${joueurs[1]} que le duel commence !")}
 
        }else if(joueurs[0] == joueur){
 

@@ -24,7 +24,6 @@ class Pion(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : Str
                 if (terrain.getPosition(posX, posY) !is Vide) {
 
                     return super.peutSeDeplacer(posX, posY)
-
                 }
 
             }
