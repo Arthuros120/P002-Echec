@@ -2,9 +2,10 @@ package chessMain
 
 import chessPieces.Piece
 import chessPieces.Vide
+import org.zeromq.ZMQ
 import kotlin.system.exitProcess
 
-class Joueur () {
+class Joueur (port: String) {
 
     private val nom : String
 
@@ -12,7 +13,27 @@ class Joueur () {
 
     private val letterToNum : Map<String, Int>
 
+    val context = ZMQ.context(1)
+
+    val socket = context.socket(ZMQ.REP)
+
+    val rawRequest : ByteArray
+
+    val rawRequest2 : ByteArray
+
     init {
+
+        socket.bind("tcp://*:$port")
+
+        rawRequest = socket.recv(0)
+
+        send("Lancement du jeu...\n" +
+                "\"Affichage des règles\"\n" +
+                "\n" +
+                "Pour chaque commande qu\'il vous ait demandé une commande, \n" +
+                "il existe une doc, pour y accéder, vous avez juste à écrire !help\n")
+
+        rawRequest2 = socket.recv(0)
 
         val reponseBool = questionBool("Voulez vous jouer une partie ?")
 
@@ -38,9 +59,9 @@ class Joueur () {
 
     fun questionBool(question : String) : Boolean? {
 
-        println("$question(Y/n)")
+        send("$question(Y/n) ")
 
-        val chaineLue = readln()
+        val chaineLue = receive()
 
         if (chaineLue == "Y"){
 
@@ -52,7 +73,7 @@ class Joueur () {
 
         }else if (chaineLue.lowercase() == "!help"){
 
-            println("--Doc--\nPour quitter la partie, saisir la commande quit. Ex:\n" +
+            send("--Doc--\nPour quitter la partie, saisir la commande quit. Ex:\n" +
                     "quit\n")
 
             return questionBool(question)
@@ -74,13 +95,13 @@ class Joueur () {
 
     fun questionStringExit(question : String) : String {
 
-        println(question)
+        send(question)
 
-        val chaineLue = readln()
+        val chaineLue = receive()
 
         if (chaineLue.lowercase() == "!help"){
 
-            println("--Doc--\nPour quitter la partie, saisir la commande quit. Ex:\n" +
+            send("--Doc--\nPour quitter la partie, saisir la commande quit. Ex:\n" +
                     "quit\n")
 
             return questionStringExit(question)
@@ -91,7 +112,7 @@ class Joueur () {
 
         }else if (chaineLue.replace("\\s+".toRegex(), "") == ""){
 
-            println("Réponse incorrect: $chaineLue")
+            send("Réponse incorrect: $chaineLue")
 
             return questionStringExit(question)
 
@@ -103,13 +124,13 @@ class Joueur () {
 
     fun questionStringCoord(question: String, terrain: Terrain, deplacement: Boolean): Any {
 
-        println(question)
+        send(question)
 
-        val chaineLue = readln()
+        val chaineLue = receive()
 
         if (chaineLue.lowercase() == "!help"){
 
-            println("--Doc--\n" +
+            send("--Doc--\n" +
                     "Pour séléctionner le pion, il suffit de donner ces coordonnées \n" +
                     "séparer d une virgule en commencant par la lettre. Ex:\n" +
                     "e,5\n" +
@@ -128,13 +149,13 @@ class Joueur () {
 
         }else if (chaineLue.replace("\\s+".toRegex(), "") == ""){
 
-            println("Réponse incorrect: $chaineLue")
+            send("Réponse incorrect: $chaineLue")
 
             return questionStringCoord(question, terrain, deplacement)
 
         }else if(chaineLue.replace("\\s+".toRegex(), "").length != 3){
 
-            println("Réponse incorrect le message fait plus de 3 caractère: $chaineLue")
+            send("Réponse incorrect le message fait plus de 3 caractère: $chaineLue")
 
             return questionStringCoord(question, terrain, deplacement)
 
@@ -148,7 +169,11 @@ class Joueur () {
 
         if (piece is Vide && !deplacement){
 
+<<<<<<< HEAD
             println("Ceci est une case vide: $chaineLue, ($x, $y)")
+=======
+            send("Ceci est une case vide: $chaineLue")
+>>>>>>> 526213c28b5a0646de6e3ab7f25e995bc1f9513f
 
             return questionStringCoord(question, terrain, deplacement)
 
@@ -156,7 +181,7 @@ class Joueur () {
 
         if (piece!!.getEquipe().getJoueur() != this && !deplacement){
 
-            println("Ceci n'est pas votre pièces: $chaineLue")
+            send("Ceci n'est pas votre pièces: $chaineLue")
 
             return questionStringCoord(question, terrain, deplacement)
 
@@ -213,6 +238,19 @@ class Joueur () {
         }
 
         return arrayOf(posX,posY)
+    }
+
+    fun send(msg : String) {
+
+        var byteRequest = msg.toByteArray()
+
+        socket.send(byteRequest, 0)
+    }
+
+    fun receive() : String {
+        val byteReply = socket.recv(0)
+
+        return String(byteReply, 0, byteReply.size)
     }
 
 }

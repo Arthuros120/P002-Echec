@@ -7,30 +7,22 @@ fun main() {
 
     val socket = context.socket(ZMQ.REQ)
     println("connecting to hello world server...")
-    socket.connect("tcp://localhost:5898")
+    socket.connect("tcp://localhost:5897")
 
     while (true) {
-        var plainRequest = "Hellov2 "
+
+
+        var plainRequest = "joueur2"
 
         var byteRequest = plainRequest.toByteArray()
 
-        byteRequest[byteRequest.size - 1] = 0
-
-        val stringInput = readLine()
-        if (stringInput == "y") {
-            println("sending request $plainRequest")
-            socket.send(byteRequest, 0)
-        }
-        else {
-            break
-        }
+        socket.send(byteRequest, 0)
 
         val byteReply = socket.recv(0)
 
         var plainReply = String(byteReply, 0, byteReply.size - 1)
 
         println("Received reply $plainReply")
-
 
     }
 }

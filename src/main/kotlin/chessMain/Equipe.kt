@@ -70,7 +70,7 @@ class Equipe(color : Boolean, terrain : Terrain) {
 
     }
 
-    public fun addJoueur(joueur: Joueur){
+    fun addJoueur(joueur: Joueur){
         if (this.joueur == null) {
 
             this.joueur = joueur
