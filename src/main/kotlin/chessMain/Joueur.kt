@@ -1,7 +1,9 @@
 package chessMain
 
+import chessPieces.Piece
 import chessPieces.Vide
 import org.zeromq.ZMQ
+import java.util.IllegalFormatFlagsException
 import kotlin.system.exitProcess
 
 class Joueur (port: String) {
@@ -14,25 +16,23 @@ class Joueur (port: String) {
 
     val context = ZMQ.context(1)
 
-    val socket = context.socket(ZMQ.REP)
-
-    val rawRequest : ByteArray
-
-    val rawRequest2 : ByteArray
+    val socket: ZMQ.Socket = context.socket(ZMQ.REP)
 
     init {
 
         socket.bind("tcp://*:$port")
 
-        rawRequest = socket.recv(0)
+        if(receive() != "testClientToServer"){
 
-        send("Lancement du jeu...\n" +
-                "\"Affichage des règles\"\n" +
-                "\n" +
-                "Pour chaque commande qu\'il vous ait demandé une commande, \n" +
-                "il existe une doc, pour y accéder, vous avez juste à écrire !help\n")
+            throw Exception("Error de connexion")
 
-        rawRequest2 = socket.recv(0)
+        }
+
+        send("")
+
+        println("Joueur $port connecté !")
+
+        receive()
 
         val reponseBool = questionBool("Voulez vous jouer une partie ?")
 
@@ -50,7 +50,7 @@ class Joueur (port: String) {
 
         historique = mutableListOf<String>("(Init)|")
 
-        letterToNum = mapOf("A" to 0, "B" to 1, "C" to 2, "D" to 3, "E" to 4, "F" to 5, "G" to 6, "H" to 7)
+        letterToNum = mapOf("A" to 1, "B" to 2, "C" to 3, "D" to 4, "E" to 5, "F" to 6, "G" to 7, "H" to 8)
 
     }
 
@@ -58,7 +58,7 @@ class Joueur (port: String) {
 
     fun questionBool(question : String) : Boolean? {
 
-        send("$question(Y/n) ")
+        send("$question(Y/n)")
 
         val chaineLue = receive()
 
@@ -74,6 +74,7 @@ class Joueur (port: String) {
 
             send("--Doc--\nPour quitter la partie, saisir la commande quit. Ex:\n" +
                     "quit\n")
+            receive()
 
             return questionBool(question)
 
@@ -102,6 +103,7 @@ class Joueur (port: String) {
 
             send("--Doc--\nPour quitter la partie, saisir la commande quit. Ex:\n" +
                     "quit\n")
+            receive()
 
             return questionStringExit(question)
 
@@ -112,6 +114,7 @@ class Joueur (port: String) {
         }else if (chaineLue.replace("\\s+".toRegex(), "") == ""){
 
             send("Réponse incorrect: $chaineLue")
+            receive()
 
             return questionStringExit(question)
 
@@ -121,7 +124,7 @@ class Joueur (port: String) {
 
     }
 
-    fun questionStringCoord(question: String, terrain: Terrain): Any {
+    fun questionStringCoord(question: String, terrain: Terrain, deplacement: Boolean): Any {
 
         send(question)
 
@@ -130,17 +133,17 @@ class Joueur (port: String) {
         if (chaineLue.lowercase() == "!help"){
 
             send("--Doc--\n" +
-                    "Pour séléctionner le pion, il suffit de donner ces coordonnées \n" +
+                    "Pour sélectionner le pion, il suffit de donner ces coordonnées \n" +
                     "séparer d une virgule en commencant par la lettre. Ex:\n" +
                     "e,5\n" +
                     "\n" +
-                    "Pour visualiser le terrrain, saisir la commande visualiser. Ex:\n" +
+                    "Pour visualiser le terrain, saisir la commande visualiser. Ex:\n" +
                     "visualiser\n" +
                     "\n" +
                     "Pour quitter la partie, saisir la commande quit. Ex:\n" +
                     "!quit")
 
-            return questionStringCoord(question, terrain)
+            return questionStringCoord(question, terrain, deplacement)
 
         }else if (chaineLue.lowercase() == "!quit"){
 
@@ -149,14 +152,16 @@ class Joueur (port: String) {
         }else if (chaineLue.replace("\\s+".toRegex(), "") == ""){
 
             send("Réponse incorrect: $chaineLue")
+            receive()
 
-            return questionStringCoord(question, terrain)
+            return questionStringCoord(question, terrain, deplacement)
 
         }else if(chaineLue.replace("\\s+".toRegex(), "").length != 3){
 
             send("Réponse incorrect le message fait plus de 3 caractère: $chaineLue")
+            receive()
 
-            return questionStringCoord(question, terrain)
+            return questionStringCoord(question, terrain, deplacement)
 
         }
 
@@ -164,28 +169,37 @@ class Joueur (port: String) {
 
         val x = stringToPiece(chaineLue)[0]
         val y = stringToPiece(chaineLue)[1]
+
+        if (x > 8 || x < 0 || y > 8 || y < 0){
+
+            send("Ceci est une case hors du terrain: $chaineLue, ($x, $y)")
+            receive()
+
+            return questionStringCoord(question, terrain, deplacement)
+
+        }
+
         val piece = terrain.getPosition(x, y)
 
-        if (piece is Vide){
+        if (piece is Vide && !deplacement){
 
-<<<<<<< HEAD
-            println("Ceci est une case vide: $chaineLue")
-=======
->>>>>>> 0c60695ff69f84bc341fd36233092599e7d681e4
+            send("Ceci est une case vide: $chaineLue, ($x, $y)")
+            receive()
 
-            return questionStringCoord(question, terrain)
+            return questionStringCoord(question, terrain, false)
 
         }
 
-        if (piece!!.getEquipe().getJoueur() != this){
+        if (piece!!.getEquipe().getJoueur() != this && !deplacement){
 
             send("Ceci n'est pas votre pièces: $chaineLue")
+            receive()
 
-            return questionStringCoord(question, terrain)
+            return questionStringCoord(question, terrain, false)
 
         }
 
-        if (questionBool("Vous avez séléctionner le ${terrain.getPosition(x, y)!!.getName()} en ${chaineLue[0]}${chaineLue[2]} ?") != true){
+        if (questionBool("Vous avez sélectionner le ${terrain.getPosition(x, y)!!.getName()} en ${chaineLue[0]}${chaineLue[2]} ?") != true) {
 
             return questionStringExit(question)
 
@@ -198,6 +212,8 @@ class Joueur (port: String) {
     private fun quitBool(question: String): Boolean? {
 
         if (questionBool("Êtes vous sûr de vouloir quitter ?") == true){
+
+            send("$historique")
 
             exitProcess(0)
 
@@ -213,6 +229,8 @@ class Joueur (port: String) {
 
         if (questionBool("Êtes vous sûr de vouloir quitter ?") == true){
 
+            send("$historique")
+
             exitProcess(0)
 
         }else{
@@ -223,30 +241,44 @@ class Joueur (port: String) {
 
     }
 
-    fun stringToPiece(pos : String) : Array<Int> {
+    private fun stringToPiece(pos : String) : Array<Int> {
         var posX : Int
         var posY : Int
 
         if (pos[0].uppercase() in letterToNum.keys) {
             posX = letterToNum[pos[0].uppercase()]!!
-            posY = pos[2].digitToInt()-1
-        }
+            posY = pos[2].digitToInt()        }
         else {
             posX = letterToNum[pos[2].uppercase()]!!
-            posY = pos[0].digitToInt()-1
+            posY = pos[0].digitToInt()
         }
 
-        return arrayOf(posX,posY)
+        return arrayOf(posY, posX)
+    }
+
+    fun addHistorique(posInitY : Int, posInitX : Int, symboleInit : String, posFinalY : Int, posFinalX : Int, symboleFinal : String?){
+
+        if(symboleFinal == null){
+
+            historique.add("$symboleInit$posInitY$posInitX -> $posFinalY$posFinalX")
+
+        }else{
+
+            historique.add("$symboleInit$posInitY$posInitX ⚔ $symboleFinal$posFinalY$posFinalX")
+
+        }
     }
 
     fun send(msg : String) {
 
-        var byteRequest = msg.toByteArray()
+        val byteRequest = msg.toByteArray()
 
         socket.send(byteRequest, 0)
+
     }
 
     fun receive() : String {
+
         val byteReply = socket.recv(0)
 
         return String(byteReply, 0, byteReply.size)

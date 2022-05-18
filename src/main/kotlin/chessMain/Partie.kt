@@ -1,9 +1,6 @@
 package chessMain
 
-import chessPieces.Piece
-import chessPieces.Vide
 import error.*
-import org.zeromq.ZMQ.sleep
 
 class Partie(joueur : Joueur) {
 
@@ -30,7 +27,7 @@ class Partie(joueur : Joueur) {
         eqBlanc = Equipe(true, terrain)
         eqNoir = Equipe(false, terrain)
 
-        letterToNum = mapOf("A" to 0, "B" to 1, "C" to 2, "D" to 3, "E" to 4, "F" to 5, "G" to 6, "H" to 7)
+        letterToNum = mapOf("A" to 1, "B" to 2, "C" to 3, "D" to 4, "E" to 5, "F" to 6, "G" to 7, "H" to 8)
 
     }
 
@@ -41,7 +38,11 @@ class Partie(joueur : Joueur) {
         eqBlanc.init()
         eqNoir.init()
 
-        joueurs.forEach{it!!.send(terrain.visualisation())}
+        eqBlanc.getJoueur()?.send(terrain.visualisation())
+        eqNoir.getJoueur()?.send(terrain.visualisation())
+
+        eqBlanc.getJoueur()!!.receive()
+        eqNoir.getJoueur()!!.receive()
 
         game()
 
@@ -51,13 +52,53 @@ class Partie(joueur : Joueur) {
 
         while (true) {
 
-            println("(Blanc): A vous de jouez !")
+            eqBlanc.getJoueur()?.send("A vous de jouer !")
+            eqNoir.getJoueur()?.send("Au Blanc de jouer !")
 
-            var pieceSelectionString = eqBlanc.getJoueur()!!.questionStringCoord("Quelle pièces souhaitez vous jouer ?:", terrain)
+            eqBlanc.getJoueur()!!.receive()
+            eqNoir.getJoueur()!!.receive()
+
+            var pieceSelectionString = eqBlanc.getJoueur()!!.questionStringCoord("Quelle pièces souhaitez vous jouer ?:", terrain, false)
 
             var pieceSelectionInt = stringToPiece(pieceSelectionString.toString())
 
+            var piece = terrain.getPosition(pieceSelectionInt[0] , pieceSelectionInt[1])
 
+            var pieceMouvementString = eqBlanc.getJoueur()!!.questionStringCoord("($piece)A quelle endroit voulez vous déplacer la pièce ?:", terrain, true)
+
+            var pieceMouvementInt = stringToPiece(pieceMouvementString.toString())
+
+            piece!!.seDeplacer(pieceMouvementInt[0], pieceMouvementInt[1])
+
+            eqBlanc.getJoueur()?.send(terrain.visualisation())
+            eqNoir.getJoueur()?.send(terrain.visualisation())
+
+            eqBlanc.getJoueur()!!.receive()
+            eqNoir.getJoueur()!!.receive()
+
+            eqBlanc.getJoueur()?.send("Au Noir vous de jouer !")
+            eqNoir.getJoueur()?.send("A vous de jouer !")
+
+            eqBlanc.getJoueur()!!.receive()
+            eqNoir.getJoueur()!!.receive()
+
+            pieceSelectionString = eqNoir.getJoueur()!!.questionStringCoord("Quelle pièces souhaitez vous jouer ?:", terrain, false)
+
+            pieceSelectionInt = stringToPiece(pieceSelectionString.toString())
+
+            piece = terrain.getPosition(pieceSelectionInt[0] , pieceSelectionInt[1])
+
+            pieceMouvementString = eqNoir.getJoueur()!!.questionStringCoord("($piece)A quelle endroit voulez vous déplacer la pièce ?:", terrain, true)
+
+            pieceMouvementInt = stringToPiece(pieceMouvementString.toString())
+
+            piece!!.seDeplacer(pieceMouvementInt[0], pieceMouvementInt[1])
+
+            eqBlanc.getJoueur()?.send(terrain.visualisation())
+            eqNoir.getJoueur()?.send(terrain.visualisation())
+
+            eqBlanc.getJoueur()!!.receive()
+            eqNoir.getJoueur()!!.receive()
 
         }
 
@@ -73,6 +114,7 @@ class Partie(joueur : Joueur) {
             0
         }
 
+        joueurs[jGagnantTirage]!!.receive()
         val resTirage = joueurs[jGagnantTirage]?.questionBool("(${joueurs[jGagnantTirage]}) -> Voulez vous jouez les blanc ?")
 
         if (resTirage != null){
@@ -89,7 +131,11 @@ class Partie(joueur : Joueur) {
 
             }
 
-            joueurs.forEach { it!!.send("${eqBlanc.getJoueur()} joue les blanc\net ${eqNoir.getJoueur()} joue les noir")}
+            eqBlanc.getJoueur()?.send("${eqBlanc.getJoueur()} joue les Blancs\net ${eqNoir.getJoueur()} joue les Noirs")
+            eqBlanc.getJoueur()!!.receive()
+            eqNoir.getJoueur()!!.receive()
+            eqNoir.getJoueur()?.send("${eqBlanc.getJoueur()} joue les Blancs\net ${eqNoir.getJoueur()} joue les Noirs")
+            eqNoir.getJoueur()!!.receive()
 
         }else{
 
@@ -106,9 +152,8 @@ class Partie(joueur : Joueur) {
 
            joueur.send("Bienvenue ${joueur}!")
 
-           joueurs.forEach { it!!.receive() }
-
-           joueurs.forEach { it!!.send("${joueurs[0]} et ${joueurs[1]} que le duel commence !")}
+           eqBlanc.getJoueur()?.send("${joueurs[0]} et ${joueurs[1]} que le duel commence !")
+           eqNoir.getJoueur()?.send("${joueurs[0]} et ${joueurs[1]} que le duel commence !")
 
        }else if(joueurs[0] == joueur){
 
@@ -122,47 +167,30 @@ class Partie(joueur : Joueur) {
 
     }
 
-    public fun tirageCouleur() : Int {
+    private fun tirageCouleur(): Int {
 
-        if(joueurs[1] == null){
+        if (joueurs[1] == null) {
             throw ManquesUnJoueur()
         }
 
-        val alea = (0..1).random()
-
-        return alea
+        return (0..1).random()
     }
 
-    fun stringToPiece(pos : String) : Array<Int> {
-        var posX : Int
-        var posY : Int
+    private fun stringToPiece(pos : String) : Array<Int> {
+
+        val posX : Int
+        val posY : Int
 
         if (pos[0].uppercase() in letterToNum.keys) {
             posX = letterToNum[pos[0].uppercase()]!!
-            posY = pos[2].digitToInt()-1
+            posY = pos[2].digitToInt()
         }
         else {
             posX = letterToNum[pos[2].uppercase()]!!
-            posY = pos[0].digitToInt()-1
+            posY = pos[0].digitToInt()
         }
 
-        return arrayOf(posX,posY)
+        return arrayOf(posY, posX)
+
     }
-
-    fun previsualisation(piece: Piece,posX : Int, posY : Int) {
-        var nouvterrain = terrain
-
-        val red = "\u001b[31m"
-        val reset = "\u001b[0m"
-
-        if (terrain.getPosition(posX, posY) is Piece && terrain.getPosition(posX, posY) !is Vide) {
-            piece.setSymbole(red+piece.getSymbole()+reset)
-            terrain.getPosition(posX, posY)!!.setSymbole(red+terrain.getPosition(posX, posY)!!.getSymbole()+reset)
-        }
-
-        piece.seDeplacer(posX, posY)
-
-        nouvterrain.visualisation()
-    }
-
 }

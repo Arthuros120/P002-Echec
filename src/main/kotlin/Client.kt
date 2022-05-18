@@ -1,30 +1,63 @@
 import org.zeromq.ZMQ
 
+fun send(socket : ZMQ.Socket, msg : String) {
+
+    var byteRequest = msg.toByteArray()
+
+    socket.send(byteRequest, 0)
+}
+
+fun receive(socket : ZMQ.Socket) : String {
+
+    val byteReply = socket.recv(0)
+
+    return String(byteReply, 0, byteReply.size)
+
+}
+
 fun main() {
+
+    print(
+        "Bienvenue dans ce jeux d'Échec en ligne" +
+        "Lancement du jeu...\n" +
+        "\"Affichage des règles\"\n" +
+        "\n" +
+        "Pour chaque commande qu\'il vous ait demandé une commande, \n" +
+        "il existe une doc, pour y accéder, vous avez juste à écrire !help\n" +
+                "\n" + "Veuillez saisir l'adresse ip du serveur$ "
+    )
+
+    val ip = readln()
+
+    println("Vous avez sélectionner $ip comme adresse.")
+
+    print("Quelle est le port d'accès du serveur: $ip:$ ")
+
+    val port = readln()
+
     val context = ZMQ.context(1)
 
     val socket = context.socket(ZMQ.REQ)
-    socket.connect("tcp://localhost:5897")
 
-    var plainRequest = "joueur1"
+    println("Connexion au serveur: $ip:$port")
 
-    var byteRequest = plainRequest.toByteArray()
+    socket.connect("tcp://$ip:$port")
 
-    socket.send(byteRequest, 0)
+    println("Test de connexion ...")
+
+    send(socket, "testClientToServer")
+
+    println("Connexion réussite !")
 
     while (true) {
 
-        val byteReply = socket.recv(0)
-
-        var plainReply = String(byteReply, 0, byteReply.size - 1)
+        val plainReply = receive(socket)
 
         println(plainReply)
 
-        var reply = readln()
+        val reply = readln()
 
-        var bytereply = reply.toByteArray()
-
-        socket.send(bytereply,0)
+        send(socket, reply)
 
     }
 }

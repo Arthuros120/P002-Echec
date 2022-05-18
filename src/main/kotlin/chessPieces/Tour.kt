@@ -2,21 +2,21 @@ package chessPieces
 
 import chessMain.Equipe
 
-class Tour(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : String) : Piece(posX, posY, equipe, symbole, name)  {
+class Tour(posY : Int, posX : Int, equipe : Equipe, symbole : String, name : String) : Piece(posY, posX, equipe, symbole, name) {
 
-    override fun peutSeDeplacer(posX: Int, posY: Int): Boolean {
+    override fun peutSeDeplacer(posY : Int, posX : Int): Boolean {
 
         if ((posX != positionX && posY == positionY) || (posX == positionX && posY != positionY))  {
 
-            if (!pieceTrajectoire(posX, posY)) {
-                return super.peutSeDeplacer(posX, posY)
+            if (!pieceTrajectoire(posY,posX)) {
+                return super.peutSeDeplacer(posY,posX)
             }
 
         }
         return false
     }
 
-    override fun pieceTrajectoire(posX: Int, posY: Int): Boolean {
+    override fun pieceTrajectoire(posY : Int, posX : Int): Boolean {
 
         val terrain = equipe.getTerrain()
 
@@ -28,7 +28,7 @@ class Tour(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : Str
 
                 for (caseY in posY until positionY){
 
-                    if (terrain.getPosition(caseX, caseY) !is Vide){
+                    if (terrain.getPosition(caseY, caseX) !is Vide && posY != caseY){
 
                         return true
 
@@ -38,9 +38,9 @@ class Tour(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : Str
 
             } else {
 
-                for (caseY in posY downTo  positionY){
+                for (caseY in posY downTo  (positionY + 1)){
 
-                    if (terrain.getPosition(caseX, caseY) !is Vide){
+                    if (terrain.getPosition(caseY, caseX) !is Vide && posY != caseY){
 
                         return true
 
@@ -58,7 +58,7 @@ class Tour(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : Str
 
                 for (caseX in posX until positionX){
 
-                    if (terrain.getPosition(caseX, caseY) !is Vide){
+                    if (terrain.getPosition(caseY, caseX) !is Vide && posX != caseX){
 
                         return true
 
@@ -68,9 +68,9 @@ class Tour(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : Str
 
             } else {
 
-                for (caseX in posX downTo  positionX){
+                for (caseX in posX downTo  (positionX + 1)){
 
-                    if (terrain.getPosition(caseX, caseY) !is Vide){
+                    if (terrain.getPosition(caseY, caseX) !is Vide && posX != caseX){
 
                         return true
 

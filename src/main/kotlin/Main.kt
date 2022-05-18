@@ -1,9 +1,7 @@
-import chessMain.Equipe
 import chessMain.Joueur
 import chessMain.Partie
-import chessMain.Terrain
 
-fun main(args: Array<String>) {
+fun main() {
 
     println("Démarrage serveur")
 

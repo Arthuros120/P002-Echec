@@ -20,13 +20,11 @@ class Equipe(color : Boolean, terrain : Terrain) {
 
         this.color = color
 
-        
-
     }
 
     fun init(){
 
-        if (color){
+        if (!color){
 
             pieces[0] = Tour(1,1, this, "♖", "Tour")
             pieces[1] = Cavalier(1, 2, this, "♘", "Cavalier")
@@ -70,7 +68,8 @@ class Equipe(color : Boolean, terrain : Terrain) {
 
     }
 
-    fun addJoueur(joueur: Joueur){
+    public fun addJoueur(joueur: Joueur){
+
         if (this.joueur == null) {
 
             this.joueur = joueur

@@ -3,7 +3,9 @@ package chessPieces
 import chessMain.Equipe
 import chessMain.Terrain
 
-abstract class Piece(posX: Int, posY: Int, equipe: Equipe, symbole: String, name: String) : Action {
+
+
+abstract class Piece(posY: Int, posX: Int, equipe: Equipe, symbole: String, name: String) : Action {
 
     protected var positionX: Int
     protected var positionY: Int
@@ -27,17 +29,19 @@ abstract class Piece(posX: Int, posY: Int, equipe: Equipe, symbole: String, name
         this.equipe = equipe
         terrain = equipe.getTerrain()
 
-        setPosition(positionX, positionY)
+        setPosition(positionY, positionX)
 
         enJeux = true
 
     }
 
-    private fun setPosition(posX: Int, posY: Int) {
-        terrain.setPosition(this, posX, posY)
+    private fun setPosition(posY: Int, posX: Int) {
+        positionY = posY
+        positionX = posX
+        terrain.setPosition(this, posY, posX)
     }
 
-    public fun getPosition(): String = "$positionX,$positionY"
+    public fun getPosition(): String = "$positionY, $positionX"
 
     public override fun toString(): String = "$symbole : $name"
 
@@ -59,20 +63,33 @@ abstract class Piece(posX: Int, posY: Int, equipe: Equipe, symbole: String, name
     @JvmName("getName1")
     public fun getName() : String = name
 
-    override fun seDeplacer(posX: Int, posY: Int) {
-        if (peutSeDeplacer(posX, posY)) {
-            var piece = terrain.getPosition(posX, posY)
+    override fun seDeplacer(posY: Int, posX: Int) {
+
+        if (peutSeDeplacer(posY, posX)) {
+
+            val piece = terrain.getPosition(posY, posX)
+
             if (piece is Piece && piece !is Vide) {
-                terrain.addGraveyard(piece)
+
                 piece.enJeux = false
+                terrain.addGraveyard(piece)
+                equipe.getJoueur()?.addHistorique(positionY, positionX, symbole, posY, posX, piece.getSymbole())
+
+            }else{
+
+                equipe.getJoueur()?.addHistorique(positionY, positionX, getSymbole(), posY, posX, null)
+
             }
-            setPosition(posX, posY)
+
+            terrain.setPosition(Vide(terrain.eqVide), positionY, positionX)
+            setPosition(posY, posX)
+
         }
     }
 
-    override fun peutSeDeplacer(posX: Int, posY: Int): Boolean {
+    override fun peutSeDeplacer(posY: Int, posX: Int): Boolean {
 
-        if ((posX < 0) || (posX > 7) || (posY < 0) || (posY > 7) || friend(posX, posY)) {
+        if ((posX < 0) || (posX > 7) || (posY < 0) || (posY > 7) || friend(posY, posX)) {
 
             return false
 
@@ -82,9 +99,9 @@ abstract class Piece(posX: Int, posY: Int, equipe: Equipe, symbole: String, name
 
     }
 
-    fun friend(posX : Int, posY: Int) : Boolean{
+    fun friend(posY: Int, posX : Int) : Boolean{
 
-        val entite = equipe.getTerrain().getPosition(posX, posY)
+        val entite = equipe.getTerrain().getPosition(posY, posX)
 
         if (entite != null) {
             if(entite.equipe == this.equipe){

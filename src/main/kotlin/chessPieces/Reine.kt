@@ -3,44 +3,44 @@ package chessPieces
 import chessMain.Equipe
 import kotlin.math.absoluteValue
 
-class Reine(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : String) : Piece(posX, posY, equipe, symbole, name)  {
+class Reine(posY : Int, posX : Int, equipe : Equipe, symbole : String, name : String) : Piece(posY, posX, equipe, symbole, name)  {
 
-    override fun peutSeDeplacer(posX: Int, posY: Int): Boolean {
-        if (peutSeDeplacerROI(posX, posY) || peutSeDeplacerFOU(posX, posY) || peutSeDeplacerTOUR(posX, posY)) {
+    override fun peutSeDeplacer(posY : Int, posX : Int): Boolean {
+        if (peutSeDeplacerROI(posY,posX) || peutSeDeplacerFOU(posY,posX) || peutSeDeplacerTOUR(posY,posX)) {
             return true
         }
         return false
     }
 
-    override fun pieceTrajectoire(posX: Int, posY: Int): Boolean {return true}
+    override fun pieceTrajectoire(posY : Int, posX : Int): Boolean {return true}
 
-    fun peutSeDeplacerROI(posX: Int, posY: Int): Boolean {
-        if ((positionX - posX in arrayOf(-1,0,1)) && (positionY - posY in arrayOf(-1,0,1)) && (!pieceTrajectoireROI(posX,posY))) {
-            return super.peutSeDeplacer(posX, posY)
+    fun peutSeDeplacerROI(posY : Int, posX : Int): Boolean {
+        if ((positionX - posX in arrayOf(-1,0,1)) && (positionY - posY in arrayOf(-1,0,1)) && (!pieceTrajectoireROI(posY,posX))) {
+            return super.peutSeDeplacer(posY,posX)
         }
         return false
     }
 
-    fun pieceTrajectoireROI(posX: Int, posY: Int): Boolean {
-        if (terrain.getPosition(posX,posY) is Piece) {
+    fun pieceTrajectoireROI(posY : Int, posX : Int): Boolean {
+        if (terrain.getPosition(posY,posX) is Piece) {
             return true
         }
         return false
     }
 
-    fun peutSeDeplacerTOUR(posX: Int, posY: Int): Boolean {
+    fun peutSeDeplacerTOUR(posY : Int, posX : Int): Boolean {
 
         if ((posX != positionX && posY == positionY) || (posX == positionX && posY != positionY))  {
 
-            if (!pieceTrajectoireTOUR(posX, posY)) {
-                return super.peutSeDeplacer(posX, posY)
+            if (!pieceTrajectoireTOUR(posY,posX)) {
+                return super.peutSeDeplacer(posY,posX)
             }
 
         }
         return false
     }
 
-    fun pieceTrajectoireTOUR(posX: Int, posY: Int): Boolean {
+    fun pieceTrajectoireTOUR(posY : Int, posX : Int): Boolean {
 
         val terrain = equipe.getTerrain()
 
@@ -52,7 +52,7 @@ class Reine(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : St
 
                 for (caseY in posY until positionY){
 
-                    if (terrain.getPosition(caseX, caseY) !is Vide){
+                    if (terrain.getPosition(caseY, caseX) !is Vide && posY != caseY){
 
                         return true
 
@@ -62,9 +62,9 @@ class Reine(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : St
 
             } else {
 
-                for (caseY in posY downTo  positionY){
+                for (caseY in posY downTo  (positionY + 1)){
 
-                    if (terrain.getPosition(caseX, caseY) !is Vide){
+                    if (terrain.getPosition(caseY, caseX) !is Vide && posY != caseY){
 
                         return true
 
@@ -82,7 +82,7 @@ class Reine(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : St
 
                 for (caseX in posX until positionX){
 
-                    if (terrain.getPosition(caseX, caseY) !is Vide){
+                    if (terrain.getPosition(caseY, caseX) !is Vide && posX != caseX){
 
                         return true
 
@@ -92,9 +92,9 @@ class Reine(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : St
 
             } else {
 
-                for (caseX in posX downTo  positionX){
+                for (caseX in posX downTo  (positionX + 1)){
 
-                    if (terrain.getPosition(caseX, caseY) !is Vide){
+                    if (terrain.getPosition(caseY, caseX) !is Vide && posX == caseX){
 
                         return true
 
@@ -110,37 +110,39 @@ class Reine(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : St
 
     }
 
-    fun peutSeDeplacerFOU(posX: Int, posY: Int): Boolean {
-        if (((positionX - posX).absoluteValue == (positionY - posY).absoluteValue) && (!pieceTrajectoireFOU(posX,posY))) {
-            return super.peutSeDeplacer(posX,posY)
+    fun peutSeDeplacerFOU(posY : Int, posX : Int): Boolean {
+        if (((positionX - posX).absoluteValue == (positionY - posY).absoluteValue) && (!pieceTrajectoireFOU(posY,posX))) {
+            return super.peutSeDeplacer(posY,posX)
         }
         return false
     }
 
-    fun pieceTrajectoireFOU(posX: Int, posY: Int): Boolean {
+    fun pieceTrajectoireFOU(posY : Int, posX : Int): Boolean {
         var cpt = positionY
         if (positionX > posX) {
-            for (i in posX+1 downTo 0) {
+            for (i in posX+1 downTo  (positionX + 1)) {
+
                 if (cpt < posY) {
                     cpt += 1
                 }
                 else {
                     cpt -=1
                 }
-                if (terrain.getPosition(i,cpt) is Piece) {
+
+                if (terrain.getPosition(cpt,i) !is Vide  && cpt != posY && i != posX) {
                     return true
                 }
             }
         }
         else {
-            for (i in posX+1 until 8) {
+            for (i in posX+1 until positionX) {
                 if (cpt < posY) {
                     cpt += 1
                 }
                 else {
                     cpt -=1
                 }
-                if (terrain.getPosition(i,cpt) is Piece) {
+                if (terrain.getPosition(cpt,i) !is Vide && cpt != posY) {
                     return true
                 }
             }

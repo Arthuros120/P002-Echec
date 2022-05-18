@@ -3,47 +3,47 @@ package chessPieces
 import chessMain.Equipe
 import kotlin.math.abs
 
-class Pion(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : String) : Piece(posX, posY, equipe, symbole, name) {
+class Pion(posY : Int, posX : Int, equipe : Equipe, symbole : String, name : String) : Piece(posY, posX, equipe, symbole, name) {
 
-    override fun peutSeDeplacer(posX: Int, posY: Int): Boolean {
+    override fun peutSeDeplacer(posY: Int, posX: Int): Boolean {
 
         val terrain = equipe.getTerrain()
 
         if (equipe.getColor()) {
 
-            if ((posX != positionX) && (posY < positionY) && (abs(positionY - posY) <= 2)) {
+            if (posY == positionY - 1 && (posX == positionX + 1 || posX == positionX - 1)) {
 
-                if (!pieceTrajectoire(posX, posY)) {
-                    return super.peutSeDeplacer(posX, posY)
+                if (terrain.getPosition(posY,posX) !is Vide) {
+
+                    return super.peutSeDeplacer(posY,posX)
                 }
 
             }
 
-            if (posY == positionY + 1 && (posX == positionX + 1 || posX == positionX - 1)) {
+            if ((posX == positionX) && (posY < positionY) && (abs(positionY - posY) <= 2)) {
 
-                if (terrain.getPosition(posX, posY) !is Vide) {
-
-                    return super.peutSeDeplacer(posX, posY)
+                if (!pieceTrajectoire(posY,posX)) {
+                    return super.peutSeDeplacer(posY,posX)
                 }
 
             }
 
         } else {
 
-            if ((posX != positionX) && (posY > positionY) && (abs(positionY - posY) <= 2)) {
+            if (posY == positionY + 1 && (posX == positionX + 1 || posX == positionX - 1)) {
 
-                if (!pieceTrajectoire(posX, posY)) {
-                    return super.peutSeDeplacer(posX, posY)
+                if (terrain.getPosition(posY,posX) !is Vide) {
+
+                    return super.peutSeDeplacer(posY,posX)
+
                 }
 
             }
 
-            if (posY == positionY - 1 && (posX == positionX + 1 || posX == positionX - 1)) {
+            if ((posX == positionX) && (posY > positionY) && (abs(positionY - posY) <= 2)) {
 
-                if (terrain.getPosition(posX, posY) !is Vide) {
-
-                    return super.peutSeDeplacer(posX, posY)
-
+                if (!pieceTrajectoire(posY,posX)) {
+                    return super.peutSeDeplacer(posY,posX)
                 }
 
             }
@@ -54,7 +54,7 @@ class Pion(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : Str
 
     }
 
-    override fun pieceTrajectoire(posX: Int, posY: Int): Boolean {
+    override fun pieceTrajectoire(posY : Int ,posX : Int): Boolean {
 
         val terrain = equipe.getTerrain()
 
@@ -62,7 +62,7 @@ class Pion(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : Str
 
             for (caseY in posY until positionY) {
 
-                if (terrain.getPosition(positionX, caseY) !is Vide) {
+                if (terrain.getPosition(caseY, positionX) !is Vide) {
 
                     return true
 
@@ -72,9 +72,9 @@ class Pion(posX : Int, posY : Int, equipe : Equipe, symbole : String, name : Str
 
         } else {
 
-            for (caseY in posY downTo  positionY) {
+            for (caseY in posY downTo (positionY + 1)) {
 
-                if (terrain.getPosition(positionX, caseY) !is Vide) {
+                if (terrain.getPosition(caseY, positionX) !is Vide) {
 
                     return true
 

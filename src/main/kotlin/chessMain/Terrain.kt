@@ -8,7 +8,7 @@ class Terrain() {
     private val field : Array<Array<Piece?>> = Array<Array<Piece?>>(8){arrayOfNulls<Piece>(8)}
     private val graveyard : MutableList<Piece> = mutableListOf<Piece>()
 
-    private val eqVide : Equipe = Equipe(true, this)
+    public val eqVide : Equipe = Equipe(true, this)
     private val pieceVide : Piece = Vide(eqVide)
 
     init {
@@ -21,10 +21,10 @@ class Terrain() {
         }
     }
 
-    public fun setPosition(piece : Piece, posX : Int, posY : Int){
+    public fun setPosition(piece : Piece, posY : Int, posX : Int){
 
-        if (posX != -2){
-            field[posX - 1][posY - 1] = piece
+        if (posY != -2){
+            field[posY - 1][posX - 1] = piece
         }
     }
 
@@ -32,7 +32,7 @@ class Terrain() {
         graveyard += piece
     }
 
-    public fun getPosition(posX : Int, posY : Int) = field[posX - 1][posY - 1]
+    public fun getPosition(posY : Int, posX : Int) = field[posY - 1][ posX - 1]
 
     public fun visualisation(): String {
 
@@ -43,7 +43,7 @@ class Terrain() {
         for(i in 1..8){
             str +=  "$i ║" +
                     " ${getPosition(i, 1)?.getSymbole()} │" +
-                    " ${getPosition(i, 2)?.getSymbole()} │" +
+                    " ${getPosition(i,2)?.getSymbole()} │" +
                     " ${getPosition(i, 3)?.getSymbole()} │" +
                     " ${getPosition(i, 4)?.getSymbole()} │" +
                     " ${getPosition(i, 5)?.getSymbole()} │" +
@@ -107,5 +107,4 @@ class Terrain() {
         return ("Warfield:\n[$strField\n]\nGraveyard:\n[$strGraveyard\n")
 
     }
-
 }

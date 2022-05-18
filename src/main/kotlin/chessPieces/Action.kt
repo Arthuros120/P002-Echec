@@ -2,8 +2,8 @@ package chessPieces
 
 interface Action {
 
-    fun seDeplacer(posX : Int, posY : Int)
-    fun peutSeDeplacer(posX : Int, posY : Int) : Boolean
-    fun pieceTrajectoire(posX : Int, posY: Int) : Boolean
+    fun seDeplacer(posY : Int, posX : Int)
+    fun peutSeDeplacer(posY : Int, posX : Int) : Boolean
+    fun pieceTrajectoire(posY : Int, posX : Int) : Boolean
 
 }
